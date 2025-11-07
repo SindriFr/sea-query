@@ -124,6 +124,9 @@ impl<'q> sqlx::IntoArguments<'q, sqlx::sqlite::Sqlite> for SqlxValues {
                 Value::Vector(_) => {
                     panic!("Sqlite doesn't support vector arguments");
                 }
+                Value::Point(_) => {
+                    panic!("Sqlite doesn't support point arguments");
+                }
             }
         }
         args
